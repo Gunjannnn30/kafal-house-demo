@@ -69,6 +69,7 @@
   nav.links a{text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:1px solid transparent}
   nav.links a:hover{color:var(--ink);border-bottom-color:var(--clay)}
   .nav .btn{padding:11px 18px;font-size:14px}
+  .label-short{display:none}
 
   /* hero */
   .hero{padding:64px 0 56px;overflow:hidden}
@@ -197,6 +198,7 @@
     .row{grid-template-columns:1fr}
     .badge-open{left:auto;right:8px;bottom:12px;font-size:12px;padding:7px 13px 7px 10px}
     .nav .btn span.label{display:none}
+    .nav .btn span.label-short{display:inline}
   }
 </style>
 </head>
@@ -219,7 +221,7 @@
     </nav>
     <a class="btn btn-primary" href="https://wa.me/919000000000?text=Hi%20Kafal%20House%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.7-4.9c-.4-.7-.7-1.5-.7-2.2 0-.6.4-1.4.9-1.7.2-.2.4-.2.6-.2h.4c.2 0 .3 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.4.7 1.6 2 2.7 2.5.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .7-.2 1.2Z"/></svg>
-      <span class="label">Book on WhatsApp</span>
+      <span class="label">Book on WhatsApp</span><span class="label-short">Book</span>
     </a>
   </div>
 </header>
