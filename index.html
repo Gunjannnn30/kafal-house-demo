@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafal House — Coffee &amp; Kitchen, Rajpur Road, Dehradun</title>
+<meta name="description" content="A small coffee house on Rajpur Road, Dehradun. Single-origin brews, pahadi plates, and a table you can sit at for three hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF6EF;
+    --paper:#FFFDF9;
+    --ink:#1E1A17;
+    --ink-soft:#4A423B;
+    --muted:#7C7066;
+    --forest:#26433A;
+    --forest-deep:#1B3129;
+    --clay:#C4622D;
+    --line:#E4D9CA;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-0.01em;margin:0}
+  a{color:inherit}
+  img,svg{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+  .kicker{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    font-weight:600;color:var(--clay);margin:0 0 18px
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;
+    text-decoration:none;border:1px solid transparent;transition:transform .15s ease, background .15s ease;
+    cursor:pointer;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--forest);color:#F7F2E9}
+  .btn-primary:hover{background:var(--forest-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:#CFC2B1}
+  .btn-ghost:hover{background:#F3EADD}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,246,239,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .brand-mark{width:34px;height:34px;flex:0 0 auto}
+  .brand-name{font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:600;letter-spacing:-0.01em}
+  .brand-name span{display:block;font-family:"Inter",sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:-2px}
+  nav.links{display:flex;gap:26px;font-size:15px}
+  nav.links a{text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:1px solid transparent}
+  nav.links a:hover{color:var(--ink);border-bottom-color:var(--clay)}
+  .nav .btn{padding:11px 18px;font-size:14px}
+
+  /* hero */
+  .hero{padding:64px 0 56px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,62px)}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero p.lede{font-size:18px;color:var(--ink-soft);margin:20px 0 0;max-width:44ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+  .facts b{color:var(--ink);font-weight:600}
+  .hero-art{position:relative}
+  .art-card{
+    border-radius:22px;overflow:hidden;background:#E8DCC9;
+    box-shadow:0 26px 60px -34px rgba(30,26,23,.5);
+  }
+  .badge-open{
+    position:absolute;left:-10px;bottom:26px;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px 9px 12px;display:flex;align-items:center;gap:9px;
+    font-size:13px;font-weight:600;box-shadow:0 10px 26px -18px rgba(0,0,0,.5)
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#3C8F5E;box-shadow:0 0 0 3px rgba(60,143,94,.16)}
+
+  /* section shell */
+  section{padding:76px 0}
+  .section-head{max-width:56ch}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px)}
+  .section-head p{color:var(--ink-soft);margin:14px 0 0}
+
+  /* menu */
+  #menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px;margin-top:44px}
+  .menu-col h3{
+    font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--clay);font-weight:600;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)
+  }
+  .item{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:13px 0;border-bottom:1px dashed #E9DFD1}
+  .item:last-child{border-bottom:0}
+  .item .name{font-weight:500;font-size:15.5px}
+  .item .price{font-variant-numeric:tabular-nums;font-weight:600;font-size:15.5px;color:var(--forest)}
+  .item .note{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--clay);background:#F7E7DB;border-radius:5px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+  .menu-foot{margin-top:34px;font-size:14px;color:var(--muted)}
+
+  /* why */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{margin:0;font-size:15px;color:var(--ink-soft)}
+  .card .num{font-family:"Fraunces",serif;font-size:13px;color:var(--clay);letter-spacing:.1em;display:block;margin-bottom:12px}
+
+  /* visit */
+  #visit{background:var(--forest);color:#F4EEE4}
+  #visit .kicker{color:#E9A87F}
+  #visit h2{color:#FDF8F0}
+  .visit-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;margin-top:40px}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:11px 0;border-bottom:1px solid rgba(244,238,228,.18)}
+  .hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#F4EEE4}
+  .hours tr:last-child td{border-bottom:0}
+  .hours .today{color:#F0B98F;font-weight:600}
+  .visit-block h3{font-family:"Inter",sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E9A87F;font-weight:600;margin:0 0 10px}
+  .visit-block p{margin:0 0 4px;color:#E7DFD2;font-size:15.5px}
+  .visit-block + .visit-block{margin-top:30px}
+  .visit-block a{color:#FDF8F0;text-decoration:none;border-bottom:1px solid rgba(253,248,240,.4)}
+  .map{
+    margin-top:22px;border-radius:var(--radius);overflow:hidden;
+    background:rgba(255,255,255,.06);border:1px solid rgba(244,238,228,.2);
+    padding:18px;display:flex;align-items:center;justify-content:space-between;gap:14px
+  }
+  .map span{font-size:14px;color:#E7DFD2}
+  .map .btn{background:#F4EEE4;color:var(--forest-deep);padding:11px 16px;font-size:14px;white-space:nowrap}
+
+  /* form */
+  #book{padding-top:0}
+  .book-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr 1.05fr;gap:44px;
+    margin-top:-38px;position:relative;box-shadow:0 30px 70px -50px rgba(30,26,23,.6)
+  }
+  .book-card h2{font-size:clamp(26px,3.2vw,34px)}
+  .book-card p.small{color:var(--ink-soft);font-size:15px;margin:12px 0 0}
+  form{display:grid;gap:14px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--ink-soft);margin-bottom:6px}
+  input,select,textarea{
+    width:100%;padding:12px 13px;border:1px solid #DCD1C1;border-radius:9px;
+    background:#FFFDFA;font-family:inherit;font-size:15px;color:var(--ink)
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid #B9D3C6;outline-offset:1px;border-color:#8FB6A3}
+  textarea{resize:vertical;min-height:78px}
+  form .btn{width:100%;margin-top:4px}
+  .form-note{font-size:12.5px;color:var(--muted);margin:0;text-align:center}
+
+  /* footer */
+  footer{padding:44px 0 64px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-start}
+  .foot-grid a{text-decoration:none;border-bottom:1px solid #D8CCBC}
+  .sample-note{margin-top:26px;padding-top:18px;border-top:1px dashed #DED3C4;font-size:12.5px;color:#8C8075;max-width:70ch}
+
+  /* mobile action bar */
+  .mobile-bar{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(251,246,239,.96);border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px
+  }
+  .mobile-bar .btn{flex:1;padding:13px 10px;font-size:15px}
+
+  @media (max-width:900px){
+    .hero-grid,.visit-grid,.book-card{grid-template-columns:1fr;gap:34px}
+    .hero-art{order:-1}
+    .menu-grid{grid-template-columns:1fr 1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    nav.links{display:none}
+    .book-card{margin-top:0}
+    #book{padding-top:56px}
+    .mobile-bar{display:flex}
+    footer{padding-bottom:96px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .hero{padding:38px 0 44px}
+    .menu-grid{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .facts{gap:8px 18px;font-size:13px}
+    .row{grid-template-columns:1fr}
+    .badge-open{left:auto;right:8px;bottom:12px;font-size:12px;padding:7px 13px 7px 10px}
+    .nav .btn span.label{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Kafal House home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#26433A"/>
+        <path d="M11 26c3.6-8.6 9.4-13 18-13-2.2 8.7-8.4 13-18 13Z" fill="#F4EEE4"/>
+        <path d="M13.5 24.5c3.4-4.4 7.6-7.4 12.6-9" stroke="#26433A" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Kafal House<span>Coffee &amp; Kitchen</span></span>
+    </a>
+    <nav class="links">
+      <a href="#menu">Menu</a>
+      <a href="#why">Why here</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-primary" href="https://wa.me/919000000000?text=Hi%20Kafal%20House%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.7-4.9c-.4-.7-.7-1.5-.7-2.2 0-.6.4-1.4.9-1.7.2-.2.4-.2.6-.2h.4c.2 0 .3 0 .5.4l.7 1.7c.1.2 0 .4-.1.5l-.4.5c-.1.2-.2.3-.1.5.4.7 1.6 2 2.7 2.5.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.4.2.4.3 0 .1 0 .7-.2 1.2Z"/></svg>
+      <span class="label">Book on WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Rajpur Road · Dehradun</p>
+        <h1>Coffee with the <em>mountain</em> in the window.</h1>
+        <p class="lede">A twelve-table coffee house above the bazaar. We roast in small batches on Tuesdays, cook pahadi food the way it is cooked at home, and never hurry anyone out of a chair.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/919000000000?text=Hi%20Kafal%20House%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener">Book a table</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+        <div class="facts">
+          <div><b>Open today</b> 8:00 am – 10:00 pm</div>
+          <div><b>₹250</b> for two, coffee included</div>
+          <div><b>12 tables</b> · no time limit</div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-card">
+          <svg viewBox="0 0 560 520" role="img" aria-label="Illustration of a coffee cup in front of layered Himalayan foothills at sunrise">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F3DFC8"/>
+                <stop offset="1" stop-color="#EBD3B4"/>
+              </linearGradient>
+              <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FBF6EF"/>
+                <stop offset="1" stop-color="#EADFCF"/>
+              </linearGradient>
+            </defs>
+            <rect width="560" height="520" fill="url(#sky)"/>
+            <circle cx="410" cy="132" r="58" fill="#E9A87F" opacity=".55"/>
+            <path d="M0 300 L96 214 L152 258 L228 178 L318 262 L392 210 L470 268 L560 222 L560 520 L0 520Z" fill="#7E9A8B" opacity=".55"/>
+            <path d="M0 348 L84 286 L170 336 L262 268 L352 336 L438 288 L520 340 L560 316 L560 520 L0 520Z" fill="#4E7263" opacity=".8"/>
+            <path d="M0 402 L110 356 L206 396 L300 348 L404 398 L500 360 L560 386 L560 520 L0 520Z" fill="#26433A"/>
+            <ellipse cx="280" cy="470" rx="190" ry="26" fill="#1B3129" opacity=".35"/>
+            <path d="M196 336h168l-16 118a26 26 0 0 1-26 23h-84a26 26 0 0 1-26-23Z" fill="url(#cup)"/>
+            <path d="M364 356h20a34 34 0 0 1 0 68h-26" fill="none" stroke="#EADFCF" stroke-width="17" stroke-linecap="round"/>
+            <ellipse cx="280" cy="337" rx="84" ry="17" fill="#3A2A20"/>
+            <ellipse cx="280" cy="334" rx="84" ry="15" fill="#6B4A33"/>
+            <path d="M258 302c-8-16 8-24 2-40M282 296c-8-16 8-24 2-40M306 302c-8-16 8-24 2-40" stroke="#FBF6EF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+            <rect x="168" y="466" width="224" height="16" rx="8" fill="#FBF6EF" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="badge-open"><span class="dot"></span> Open now · closes 10 pm</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The menu</p>
+        <h2>Short, seasonal, and priced for students.</h2>
+        <p>Beans from a farm above Chamba, roasted here every Tuesday. Everything below is on the card today.</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-col">
+          <h3>Coffee &amp; chai</h3>
+          <div class="item"><span class="name">Filter kaapi</span><span class="price">₹140</span><span class="note">Chicory blend, served in a steel tumbler.</span></div>
+          <div class="item"><span class="name">Flat white</span><span class="price">₹180</span></div>
+          <div class="item"><span class="name">Kafal iced latte<span class="tag">House</span></span><span class="price">₹220</span><span class="note">Cold espresso, milk, and a spoon of kafal jam from Tehri.</span></div>
+          <div class="item"><span class="name">16-hour cold brew</span><span class="price">₹200</span></div>
+          <div class="item"><span class="name">Masala chai</span><span class="price">₹90</span></div>
+        </div>
+
+        <div class="menu-col">
+          <h3>From the kitchen</h3>
+          <div class="item"><span class="name">Aloo ke gutke with poori</span><span class="price">₹160</span><span class="note">Garhwali street classic, jhangore ki chutney on the side.</span></div>
+          <div class="item"><span class="name">Mandua roti thali</span><span class="price">₹220</span><span class="note">Finger-millet roti, bhatt ki churkani, ghee, salad.</span></div>
+          <div class="item"><span class="name">Pahadi maggi</span><span class="price">₹120</span><span class="note">With local herbs, tomato and a fried egg for ₹30 more.</span></div>
+          <div class="item"><span class="name">Steamed momos, eight</span><span class="price">₹150</span><span class="note">Veg or chicken, with a fiery tomato chutney.</span></div>
+        </div>
+
+        <div class="menu-col">
+          <h3>Bakes</h3>
+          <div class="item"><span class="name">Butter croissant</span><span class="price">₹130</span><span class="note">Baked at 7 am, gone by noon most days.</span></div>
+          <div class="item"><span class="name">Banana walnut loaf</span><span class="price">₹110</span></div>
+          <div class="item"><span class="name">Sea-salt chocolate cookie</span><span class="price">₹80</span></div>
+          <div class="item"><span class="name">Bal mithai brownie</span><span class="price">₹140</span><span class="note">Kumaoni mithai folded through, served warm.</span></div>
+        </div>
+      </div>
+      <p class="menu-foot">Prices include taxes. Oat milk ₹30 extra. Filter water is free, always.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Why people come back</p>
+        <h2>Three things we refuse to cut corners on.</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="num">01</span>
+          <h3>Roasted here, weekly</h3>
+          <p>Green beans from a single farm above Chamba, roasted in a 1 kg drum every Tuesday morning. If it is more than ten days old, it does not go in your cup.</p>
+        </div>
+        <div class="card">
+          <span class="num">02</span>
+          <h3>A chair is yours for the afternoon</h3>
+          <p>No time limit, no minimum order, plugs at every table and Wi-Fi that holds a call. Students come at 4 and leave at 8. That is the point.</p>
+        </div>
+        <div class="card">
+          <span class="num">03</span>
+          <h3>Cooked the way home cooks it</h3>
+          <p>Our kitchen is run by Sunita, who grew up in Pauri. The gutke, the bhatt and the jhangore chutney are her family recipes, not a menu consultant's.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Visit</p>
+        <h2>Two minutes up from the Clock Tower.</h2>
+      </div>
+      <div class="visit-grid">
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours">
+            <tr><td>Monday – Thursday</td><td>8:00 am – 10:00 pm</td></tr>
+            <tr><td>Friday – Saturday</td><td>8:00 am – 11:00 pm</td></tr>
+            <tr><td>Sunday</td><td>9:00 am – 10:00 pm</td></tr>
+            <tr><td class="today">Kitchen closes</td><td>30 minutes before</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="visit-block">
+            <h3>Find us</h3>
+            <p>12 Rajpur Road, near the Clock Tower</p>
+            <p>Dehradun, Uttarakhand 248001</p>
+          </div>
+          <div class="visit-block">
+            <h3>Talk to us</h3>
+            <p><a href="tel:+919000000000">+91 90000 00000</a> (call or WhatsApp)</p>
+            <p><a href="mailto:hello@kafalhouse.example">hello@kafalhouse.example</a></p>
+          </div>
+          <div class="map">
+            <span>Parking behind the building, two-wheeler only.</span>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Clock+Tower+Dehradun" target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="wrap">
+      <div class="book-card">
+        <div>
+          <p class="kicker">Reservations</p>
+          <h2>Hold a table for the evening.</h2>
+          <p class="small">Send us the details and it opens WhatsApp with your message ready. We reply within the hour while we are open, and by 9 am the next morning if you write late.</p>
+          <p class="small">Groups of eight or more, give us a day's notice and we will set the long table by the window.</p>
+        </div>
+        <form id="booking">
+          <div class="row">
+            <div><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Aarav" required></div>
+            <div><label for="people">People</label>
+              <select id="people" name="people">
+                <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+            <div><label for="time">Time</label><input id="time" name="time" type="time" value="19:00" required></div>
+          </div>
+          <div><label for="note">Anything we should know?</label><textarea id="note" name="note" placeholder="Window table if it is free, one high chair, birthday cake at 8…"></textarea></div>
+          <button class="btn btn-primary" type="submit">Send on WhatsApp</button>
+          <p class="form-note">No payment, no booking fee. We confirm by reply.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#26433A"/>
+            <path d="M11 26c3.6-8.6 9.4-13 18-13-2.2 8.7-8.4 13-18 13Z" fill="#F4EEE4"/>
+          </svg>
+          <span class="brand-name">Kafal House</span>
+        </div>
+        <p style="margin:0">12 Rajpur Road, Dehradun 248001 · <a href="tel:+919000000000">+91 90000 00000</a></p>
+      </div>
+      <div style="display:flex;gap:22px">
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit</a>
+        <a href="https://wa.me/919000000000" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <p class="sample-note"><b>Sample site.</b> Kafal House is a made-up cafe, and the phone number, address, menu and prices here are placeholders. The layout, copy and code are a demo. Everything in this block can be deleted once real details are in.</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+919000000000">Call</a>
+  <a class="btn btn-primary" href="https://wa.me/919000000000?text=Hi%20Kafal%20House%2C%20I%27d%20like%20to%20book%20a%20table." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+  // Reservation form composes a WhatsApp message instead of needing a backend.
+  var PHONE = "919000000000";
+  document.getElementById("booking").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    var text =
+      "Hi Kafal House, I would like to book a table.\n" +
+      "Name: " + f.name.value +
+      "\nPeople: " + f.people.value +
+      "\nDate: " + f.date.value +
+      "\nTime: " + f.time.value +
+      (f.note.value ? "\nNote: " + f.note.value : "");
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
