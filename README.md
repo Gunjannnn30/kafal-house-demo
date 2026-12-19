@@ -228,6 +228,31 @@ Tested at 1440px, 1024px and 390px.
 
 ---
 
+## Skills this repo demonstrates
+
+**Languages**
+- HTML5 with semantic landmarks, one `<h1>`, labelled form controls and `aria-*` only where it earns its place
+- CSS3 by hand: custom properties as design tokens, grid and flex layout, `clamp()` type scaling, sticky headers, `backdrop-filter`, `env(safe-area-inset-bottom)`, `tabular-nums`, two breakpoints
+- Vanilla JavaScript: one submit handler that composes a WhatsApp deep link
+- Inline SVG: the brand mark and the hero illustration, drawn rather than photographed
+
+**Frameworks and libraries**
+- None. No framework, no build step, no package manager, no CSS framework
+- Google Fonts (Fraunces, Inter) with declared local fallbacks so the layout holds without them
+
+**APIs and services**
+- WhatsApp click-to-chat (`wa.me`) with a pre-composed, URL-encoded message
+- `tel:` and `mailto:` links for calling and emailing
+- Google Maps search deep link for directions
+- GitHub Pages for hosting, with `.nojekyll` so files are served unchanged
+
+**Concepts a reader can take away**
+- Mobile-first responsive design: a two-column desktop layout that collapses cleanly at 900px and 560px
+- Taking bookings with no backend: a form that hands a message to a channel the business already runs on
+- Accessibility in practice: contrast ratios above 4.5:1, 44px touch targets, visible focus, described illustrations, DOM order that matches visual order
+- A reusable client template: design tokens, one phone constant, repeated row markup, and a handover checklist
+- Deciding not to add a toolchain, and being able to say why
+
 ## Design decisions and trade-offs
 
 **One file instead of components.** A React or Astro build would be tidier to maintain and would compile to roughly the same HTML. It would also add a toolchain the client's nephew cannot fix. One file can be emailed, opened, edited in Notepad and dropped on any host. For a five-section page this is the correct trade.
