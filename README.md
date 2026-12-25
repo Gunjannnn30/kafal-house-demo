@@ -49,6 +49,19 @@ The design brief: **the page you land on after opening one restaurant.** The str
 
 ---
 
+## 2b. Video, checkout, reviews and the palette
+
+| Part | What it does |
+| --- | --- |
+| Hero video | A muted, looping clip of coffee being poured, with a poster frame. Under reduced motion the poster still is shown instead of a playing video. |
+| The cafe section | Three more clips: the roaster, the beans, and the sign on Rajpur Road after dark, each with a caption. |
+| Checkout | Three steps: delivery or pickup with an address form; a payment method (UPI, card, netbanking, or pay at the cafe) with its own fields; then a confirmation with an order number, an ETA and the bill. It is a demo: nothing is charged, nothing is stored, nothing leaves the page. |
+| Reviews | Six sample reviews with ratings, dates and what each guest ordered, under a visible note that the cafe is fictional. |
+| Photos | Nine photographs of the room, the counter, the terrace and the people who work there. |
+| Palette | Deep pine green, warm cream, burnt amber and clay. No red and white. |
+
+All four video clips come from Pexels under their free licence and are committed to the repository, so the page never asks another server for them.
+
 ## 3. How the repository is laid out
 
 GitHub Pages serves this repository from `main`, folder `/`, so **the repository root is the published site**. The built files have to sit next to the source.
