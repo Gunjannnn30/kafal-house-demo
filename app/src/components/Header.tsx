@@ -11,7 +11,7 @@ export default function Header({ cartCount, onCart, query, onQuery }: Props) {
   return (
     <header className="topbar">
       <div className="topbar__in">
-        <a className="brand" href="#top" aria-label={`${shop.name} home`}>
+        <a className="brand" href="#top" aria-label={`${shop.name}, back to top`}>
           Kafal<span>House</span>
         </a>
 
@@ -21,9 +21,6 @@ export default function Header({ cartCount, onCart, query, onQuery }: Props) {
             <circle cx="8" cy="6.2" r="1.6" fill="currentColor" />
           </svg>
           <span>{shop.area}</span>
-          <svg className="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-            <path d="M1 3.5 5 7l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-          </svg>
         </label>
 
         <div className="search">
@@ -34,17 +31,19 @@ export default function Header({ cartCount, onCart, query, onQuery }: Props) {
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Search for a dish, a coffee or a table"
+            placeholder="Search the menu"
             aria-label="Search the menu"
           />
         </div>
 
         <nav className="topbar__links" aria-label="Sections">
           <a href="#menu">Menu</a>
+          <a href="#story">The café</a>
+          <a href="#reviews">Reviews</a>
           <a href="#book">Book a table</a>
         </nav>
 
-        <button className="btn btn--red btn--sm" onClick={onCart} type="button">
+        <button className="btn btn--solid btn--sm" onClick={onCart} type="button">
           Cart{cartCount > 0 ? ` · ${cartCount}` : ""}
         </button>
       </div>

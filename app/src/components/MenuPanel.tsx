@@ -7,6 +7,7 @@ type Props = {
   remove: (id: string) => void;
   query: string;
   onQuery: (q: string) => void;
+  onCheckout: () => void;
 };
 
 function VegMark({ veg, small }: { veg: boolean; small?: boolean }) {
@@ -49,7 +50,7 @@ function DishRow({ dish, qty, add, remove }: { dish: Dish; qty: number; add: (id
   );
 }
 
-export default function MenuPanel({ cart, add, remove, query, onQuery }: Props) {
+export default function MenuPanel({ cart, add, remove, query, onQuery, onCheckout }: Props) {
   const [active, setActive] = useState(sections[0].id);
 
   const shown = useMemo(() => {
@@ -107,7 +108,7 @@ export default function MenuPanel({ cart, add, remove, query, onQuery }: Props) 
         <div className="notice">
           <span className="notice__tick">✓</span>
           <span>Ordering for pickup at <b>Kafal House, Rajpur Road</b></span>
-          <a href="#visit">CHANGE</a>
+          <button className="notice__change" type="button" onClick={onCheckout}>CHANGE</button>
         </div>
 
         {query.trim() !== "" && (
