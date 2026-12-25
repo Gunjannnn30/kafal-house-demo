@@ -1,33 +1,26 @@
-import { Board } from './components/Board';
-import { Day } from './components/Day';
+import { useState } from 'react';
+import { About } from './components/About';
+import { Collections } from './components/Collections';
+import { DishGrid } from './components/DishGrid';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { MenuSection } from './components/MenuSection';
 import { MobileBar } from './components/MobileBar';
 import { Nav } from './components/Nav';
-import { PhotoBand } from './components/PhotoBand';
+import { Offer } from './components/Offer';
 import { Reserve } from './components/Reserve';
-import { Reviews } from './components/Reviews';
-import { Story } from './components/Story';
-import { Ticker } from './components/Ticker';
-import { Visit } from './components/Visit';
-import { Why } from './components/Why';
 
 export default function App() {
+  const [query, setQuery] = useState('');
+
   return (
     <>
-      <Nav />
+      <Nav query={query} onQuery={setQuery} />
       <main>
-        <Hero />
-        <Ticker />
-        <Board />
-        <PhotoBand />
-        <MenuSection />
-        <Story />
-        <Why />
-        <Day />
-        <Reviews />
-        <Visit />
+        <Hero query={query} onQuery={setQuery} />
+        <Collections />
+        <DishGrid query={query} />
+        <Offer />
+        <About />
         <Reserve />
       </main>
       <Footer />

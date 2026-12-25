@@ -1,57 +1,70 @@
-import { cafe, nav } from '../data/site';
+import { cafe } from '../data/site';
+
+const COLUMNS = [
+  { title: 'About Kafal House', links: ['Our story', 'The roast', 'The kitchen', 'Work with us', 'Contact us'] },
+  { title: 'For guests', links: ['Order online', 'Book a table', 'Gift cards', 'Private hire', 'FAQs'] },
+  { title: 'For the neighbourhood', links: ['Partner with us', 'Local suppliers', 'Events at the café'] },
+  { title: 'Learn more', links: ['Privacy', 'Terms', 'Accessibility', 'Sitemap'] },
+];
 
 export function Footer() {
   return (
     <footer className="foot">
       <div className="shell">
-        <div className="foot__grid">
-          <div>
-            <span className="brand">
-              <span className="brand__name">{cafe.name}</span>
-              <span className="brand__sub">{cafe.sub}</span>
-            </span>
-            <p style={{ marginTop: '1rem' }}>
-              {cafe.street}
-              <br />
-              {cafe.area}
-            </p>
-            <p style={{ marginTop: '0.4rem' }}>
-              <a href={cafe.phoneHref}>{cafe.phone}</a>
-            </p>
-          </div>
-
-          <div>
-            <h4>The page</h4>
-            <ul>
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href}>{item.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4>Hours</h4>
-            <ul>
-              <li>Monday – Thursday, 8 am – 10 pm</li>
-              <li>Friday – Saturday, 8 am – 11 pm</li>
-              <li>Sunday, 9 am – 10 pm</li>
-              <li>Kitchen stops 30 minutes before</li>
-            </ul>
+        <div className="foot__top">
+          <span className="brand" style={{ fontSize: '1.5rem' }}>
+            Kafal<em>House</em>
+          </span>
+          <div className="foot__selects">
+            <span className="select">🇮🇳 India</span>
+            <span className="select">English</span>
           </div>
         </div>
 
-        <p className="sample">
-          <b>Sample site.</b> Kafal House is a made-up café. The phone number, address, menu, prices and
-          quotes here are placeholders, and the reviews are written to show the layout. The design and the
-          code are real, and everything above is meant to be replaced with a real business’s details — the
-          README explains exactly where each one lives.
-        </p>
+        <div className="foot__cols">
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h4>{column.title}</h4>
+              <ul>
+                {column.links.map((link) => (
+                  <li key={link}>
+                    <a href="#top">{link}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
 
-        <p style={{ marginTop: '1.25rem', fontSize: '0.75rem', color: 'var(--ink-3)' }}>
-          Built with React, TypeScript and Vite. Every picture on this page is drawn in code — there are no
-          stock photographs.
+        <div style={{ marginTop: '1.75rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+          <div>
+            <h4 style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+              Social links
+            </h4>
+            <div className="social">
+              {['IG', 'X', 'FB', 'YT'].map((label) => (
+                <a key={label} href="#top" aria-label={label}>
+                  <span style={{ fontSize: '0.625rem', fontWeight: 600 }}>{label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h4 style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+              Find us
+            </h4>
+            <p className="muted" style={{ fontSize: 'var(--t-sm)' }}>
+              {cafe.street}, {cafe.area}
+              <br />
+              <a href={cafe.phoneHref} style={{ color: 'var(--ink-2)' }}>{cafe.phone}</a>
+            </p>
+          </div>
+        </div>
+
+        <p className="legal">
+          By continuing past this page, you agree to our Terms of Service and Privacy Policy. Kafal House is a
+          fictional café built as a sample website: the address, phone number, prices and ratings on this page
+          are placeholders. The design and code are real. © 2026 Kafal House.
         </p>
       </div>
     </footer>
