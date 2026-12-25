@@ -1,4 +1,4 @@
-# Kafal House — a café website, built like a marketplace listing
+# Kafal House — a café website, built like a restaurant page on a delivery app
 
 **Live:** https://gunjannnn30.github.io/kafal-house-demo/
 
@@ -22,7 +22,7 @@ None of those need a database, and all of them need to look right on a phone, be
 - **It is a demonstration.** It shows a real business page — typography, layout, responsive behaviour, accessibility, copy, live state — not a project card about one.
 - **It is a reusable template.** Everything a client would change lives in `app/src/data/` (hours, address, phone, menu) and one CSS file (colours, type). Section 8 is the handover document.
 
-The design brief: **a listing, not a brochure.** The structure a food-delivery site uses — location and search in the header, tabs for delivery / dine-out / takeaway, a collection row, filter chips, and cards that carry a photograph, a rating, the cuisine tags, the price, the area and the distance — applied to a single café. It reads as somewhere you can order from or walk into, which is what a local business actually needs. Photographs are free-to-use Unsplash stand-ins; a real client replaces them with their own.
+The design brief: **the page you land on after opening one restaurant.** The structure a food-delivery site uses — location and search in the header, tabs for delivery / dine-out / takeaway, a collection row, filter chips, and cards that carry a photograph, a rating, the cuisine tags, the price, the area and the distance — applied to a single café. It reads as somewhere you can order from or walk into, which is what a local business actually needs. Photographs are free-to-use Unsplash stand-ins; a real client replaces them with their own.
 
 ---
 
@@ -31,12 +31,16 @@ The design brief: **a listing, not a brochure.** The structure a food-delivery s
 | Section | What it does |
 | --- | --- |
 | Header | Wordmark, section links, a live "Open now / Closed" pill, and a booking button. On a phone it collapses to a full-screen menu. |
-| Header | Wordmark, a location pill and a search box that filters the dish grid as you type, the section links, and a Book a table button. |
+| Header | Wordmark, a location pill, a search box that filters the menu as you type, the section links, and a cart button that shows how many items are in it. |
 | Tabs | Delivery / Dine-out / Takeaway, with the open state shown on the dine-out tab. |
-| Hero | The café's name as the page title, one paragraph, a second search box, and a meta line: open or closed right now in Indian time, the rating, the table count, the price for two. |
-| Collections | Four photographic cards with a title and a place count, like a curated list row. |
-| Filters and grid | Filter chips (Offers actually filters), then the dish cards: photograph, offer strip, badge, name, green rating pill, cuisine tags, price, area and distance, and a live "Open now" or "Opens 8 am". |
-| Offer band | A dark promo panel with a code and a photograph. |
+| Restaurant head | Breadcrumb, the café's name, two rating chips with counts, the cuisines, the address, open or closed right now in Indian time, the phone, and the action pills. |
+| Photo strip | One large photograph of the room, two smaller ones beside it. |
+| Tabs | Overview, Order Online, Menu, Book a Table, Photos. |
+
+| Menu | A sticky category list with item counts, a search within the menu, and 24 dish cards: a real photograph, a veg or non-veg mark, the name, price, serving size, description, a badge, and an ADD button that becomes a quantity stepper. |
+| Cart | Item lines with steppers, Clear, and a bill: item total, GST at 5%, and the total. The cart survives a reload. |
+| Checkout | A summary, a plain note that this is a demo with no payment taken, and a button that sends the order to the café on WhatsApp. |
+
 | The house | Why the café is called Kafal, plus the week's hours with today marked. |
 | Visit | Address, phone, a photograph of the counter and a link to the map. |
 | Reserve | A form that composes a WhatsApp message: name, people, date, time, note. |
