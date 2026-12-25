@@ -372,10 +372,10 @@
   color: #fff;
 }
 
-.collection__title { font-size: 1rem; font-weight: 600; }
+.collection__title { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; }
 
 .collection__count {
-  display: inline-flex;
+  display: block;
   align-items: center;
   gap: 0.3rem;
   font-size: 0.75rem;

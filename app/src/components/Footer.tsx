@@ -16,7 +16,13 @@ export function Footer() {
             Kafal<em>House</em>
           </span>
           <div className="foot__selects">
-            <span className="select">🇮🇳 India</span>
+            <span className="select">
+              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                <path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" strokeWidth="1.2" />
+              </svg>
+              India
+            </span>
             <span className="select">English</span>
           </div>
         </div>

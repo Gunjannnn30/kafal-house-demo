@@ -84,7 +84,7 @@ export function DishGrid({ query }: Props) {
 
                 <div className="card__foot">
                   <span className={`card__open ${status.open ? 'card__open--now' : ''}`}>
-                    {status.open ? 'Open now' : status.detail}
+                    {status.open ? 'Open now' : `Opens ${status.detail.replace('opens ', '')}`}
                   </span>
                   <span className="card__dist">
                     {dish.area.split(',')[0]} · {dish.distance}

@@ -1,8 +1,8 @@
-# Kafal House — a café website, built as a real front-end project
+# Kafal House — a café website, built like a marketplace listing
 
 **Live:** https://gunjannnn30.github.io/kafal-house-demo/
 
-Kafal House is a made-up café on Rajpur Road, Dehradun. This repository is its website: a menu you can search, live opening hours, a reservation form that sends a WhatsApp message, a sketched map, and illustrations drawn in code instead of stock photographs.
+Kafal House is a made-up café on Rajpur Road, Dehradun. This repository is its website: a search-led hero, a collection row, a filterable grid of dishes with photographs, ratings, prices and live opening hours, an offer band, a reservation form that sends a WhatsApp message, and a footer built like a listings site's.
 
 It is a **sample site**. The phone number, address, prices and reviews are placeholders. The design, the code and the copy are real, and the whole thing is built so a real café could take it over by editing two files.
 
@@ -22,7 +22,7 @@ None of those need a database, and all of them need to look right on a phone, be
 - **It is a demonstration.** It shows a real business page — typography, layout, responsive behaviour, accessibility, copy, live state — not a project card about one.
 - **It is a reusable template.** Everything a client would change lives in `app/src/data/` (hours, address, phone, menu) and one CSS file (colours, type). Section 8 is the handover document.
 
-The design brief: **photographic, editorial, and quiet.** A high-contrast Didone headline, warm cream paper, one terracotta accent, small uppercase labels, hairline rules, and real photographs rather than illustrations. Photography is what makes a café site feel like a place instead of a template; the build uses seven free-to-use Unsplash photographs, and a real client replaces them with their own.
+The design brief: **a listing, not a brochure.** The structure a food-delivery site uses — location and search in the header, tabs for delivery / dine-out / takeaway, a collection row, filter chips, and cards that carry a photograph, a rating, the cuisine tags, the price, the area and the distance — applied to a single café. It reads as somewhere you can order from or walk into, which is what a local business actually needs. Photographs are free-to-use Unsplash stand-ins; a real client replaces them with their own.
 
 ---
 
@@ -31,18 +31,16 @@ The design brief: **photographic, editorial, and quiet.** A high-contrast Didone
 | Section | What it does |
 | --- | --- |
 | Header | Wordmark, section links, a live "Open now / Closed" pill, and a booking button. On a phone it collapses to a full-screen menu. |
-| Hero | The headline, a drawn window with the Doon valley behind it, three numbers, and the live open state again. |
-| Ticker | A thin moving band of the café's promises. Pauses when you hover it. |
-| Today | Three live facts: open or closed right now, today's hours and when the kitchen stops, and how many tables there are. |
-| Menu | 22 dishes in four categories. Tabs filter by category, the search box filters by name, description or tag. |
-| Photo band | Three photographs: the pour, Tuesday's roast, the bakes coming out. |
-| The house | Why the café is called Kafal, a photograph of the room, a quote and three facts. |
-| Why people come back | Three numbered promises. |
-| A day here | An hour-by-hour account of how the room changes. |
-| Guest book | Three short reviews. |
-| Visit | Opening hours for the week with today marked, the address, the phone, a photograph of the counter and a link to the map. |
+| Header | Wordmark, a location pill and a search box that filters the dish grid as you type, the section links, and a Book a table button. |
+| Tabs | Delivery / Dine-out / Takeaway, with the open state shown on the dine-out tab. |
+| Hero | The café's name as the page title, one paragraph, a second search box, and a meta line: open or closed right now in Indian time, the rating, the table count, the price for two. |
+| Collections | Four photographic cards with a title and a place count, like a curated list row. |
+| Filters and grid | Filter chips (Offers actually filters), then the dish cards: photograph, offer strip, badge, name, green rating pill, cuisine tags, price, area and distance, and a live "Open now" or "Opens 8 am". |
+| Offer band | A dark promo panel with a code and a photograph. |
+| The house | Why the café is called Kafal, plus the week's hours with today marked. |
+| Visit | Address, phone, a photograph of the counter and a link to the map. |
 | Reserve | A form that composes a WhatsApp message: name, people, date, time, note. |
-| Footer | Address, hours, links and the sample-site note. |
+| Footer | Wordmark, country and language selects, four link columns, social icons, address, and the legal line with the sample-site note. |
 | Mobile bar | Two fixed buttons on a phone: Call and Book a table. |
 
 ---
@@ -99,7 +97,7 @@ Each piece below is here for a reason. If a piece were removed, the sentence aft
 
 **CSS custom properties (variables).** `--paper`, `--ink`, `--forest`, `--t-clamp`… defined once in `:root` in `styles.css` and used everywhere. One edit changes the palette across the site, including inside the SVG illustrations, which read the same variables.
 
-**Self-hosted fonts.** Two typefaces: **Fraunces** for display and **Inter** for everything else. Both are downloaded into `src/assets/fonts/` and declared with `@font-face`, so the page never asks a third-party server for a font. Fraunces is a *variable* font with an optical-size axis: the same file draws the big headline with sharp, high-contrast strokes and the small quote with sturdier ones. `font-display: swap` means text is readable immediately in a fallback and swaps when the file arrives.
+**Self-hosted font.** One typeface: **Inter**, in three weights, downloaded into `src/assets/fonts/` and declared with `@font-face`, so the page never asks a third-party server for a font. `font-display: swap` means text is readable immediately in a fallback and swaps when the file arrives. One family, one scale: the page sets sizes from the `--t-*` tokens and nothing invents its own.
 
 **Photography.** Seven JPEGs in `src/assets/photos/`, imported as modules so Vite hashes them and rewrites the URLs for the base path. They are sized and compressed before they go in (the largest is 470 kB), served from the same origin, and every one has real `alt` text. `object-fit: cover` crops them to the layout box instead of stretching them, and `loading="lazy"` keeps the ones below the fold off the first paint.
 
@@ -206,8 +204,6 @@ Two things to do beyond the data: replace the placeholder phone number in `site.
 **IntersectionObserver** — a browser API that tells you when an element enters or leaves the viewport.
 
 **`nojekyll`** — an empty file that stops GitHub Pages from running Jekyll over the site.
-
-**Didone** — a serif style with extreme thick-to-thin contrast and flat, unbracketed serifs. Bodoni Moda, used for the headlines, is one.
 
 **Optical size** — a font axis that adjusts letterforms for the size they are set at, so large text is drawn finer than small text.
 
