@@ -1,8 +1,36 @@
 import { Fragment, useMemo, useState } from 'react';
+import espressoPhoto from '../assets/photos/espresso.jpg';
+import bakePhoto from '../assets/photos/bake.jpg';
+import pourPhoto from '../assets/photos/pour.jpg';
 import { menu, menuNotes } from '../data/menu';
 import { Reveal } from './Reveal';
 
 const ALL = 'all';
+
+/* Three things worth photographing, sitting above the full list. */
+const featured = [
+  {
+    src: espressoPhoto,
+    alt: 'Espresso running from a portafilter into a white cup',
+    name: 'Cortado',
+    price: 160,
+    desc: 'Equal parts espresso and steamed milk, in a small glass.',
+  },
+  {
+    src: bakePhoto,
+    alt: 'Croissants cooling on a tray',
+    name: 'Butter croissant',
+    price: 130,
+    desc: 'Laminated over two days, baked at seven.',
+  },
+  {
+    src: pourPhoto,
+    alt: 'Coffee being poured into a cup',
+    name: 'Filter kaapi',
+    price: 140,
+    desc: 'Chicory blend, poured tall in a steel tumbler.',
+  },
+];
 
 /* The menu is data, not markup: one array of categories, filtered by the tab
    and the search box. Prices are numbers and get the rupee sign at render, so
@@ -48,6 +76,21 @@ export function MenuSection() {
             </p>
           </div>
         </Reveal>
+
+        <div className="cards">
+          {featured.map((dish) => (
+            <article className="card" key={dish.name}>
+              <div className="card__photo">
+                <img src={dish.src} alt={dish.alt} loading="lazy" />
+              </div>
+              <div className="card__row">
+                <span className="card__name">{dish.name}</span>
+                <span className="card__price">₹{dish.price}</span>
+              </div>
+              <p className="card__desc">{dish.desc}</p>
+            </article>
+          ))}
+        </div>
 
         <div className="menu__controls">
           <div className="tabs" role="tablist" aria-label="Menu categories">

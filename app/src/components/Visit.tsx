@@ -1,4 +1,4 @@
-import { MapSketch } from '../art/MapSketch';
+import counterPhoto from '../assets/photos/counter.jpg';
 import { cafe } from '../data/site';
 import { dayName, hoursLabel, kitchenClose, useStatus } from '../lib/open';
 import { Reveal } from './Reveal';
@@ -68,15 +68,21 @@ export function Visit() {
                 </p>
               </div>
 
-              <div className="map">
-                <MapSketch />
-                <div className="map__foot">
-                  <span>Sketch, not to scale</span>
-                  <a className="btn btn-ghost" href={cafe.mapsUrl} target="_blank" rel="noopener noreferrer">
+              <figure className="visit__fig" style={{ marginTop: '1.75rem' }}>
+                <div className="visit__photo">
+                  <img
+                    src={counterPhoto}
+                    alt="An espresso machine and a chalkboard menu behind the counter"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span>Behind the counter</span>
+                  <a href={cafe.mapsUrl} target="_blank" rel="noopener noreferrer">
                     Open in Maps
                   </a>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             </div>
           </Reveal>
         </div>

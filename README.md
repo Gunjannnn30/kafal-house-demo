@@ -22,7 +22,7 @@ None of those need a database, and all of them need to look right on a phone, be
 - **It is a demonstration.** It shows a real business page — typography, layout, responsive behaviour, accessibility, copy, live state — not a project card about one.
 - **It is a reusable template.** Everything a client would change lives in `app/src/data/` (hours, address, phone, menu) and one CSS file (colours, type). Section 8 is the handover document.
 
-The design brief I set myself: **it should look deliberate with no photographs.** Stock café photos are the reason most small-business sites look identical, and a real client will not have good ones on day one. So the window scene, the botanical plate and the map are all SVG, drawn in the code you are reading.
+The design brief: **photographic, editorial, and quiet.** A high-contrast Didone headline, warm cream paper, one terracotta accent, small uppercase labels, hairline rules, and real photographs rather than illustrations. Photography is what makes a café site feel like a place instead of a template; the build uses seven free-to-use Unsplash photographs, and a real client replaces them with their own.
 
 ---
 
@@ -35,11 +35,12 @@ The design brief I set myself: **it should look deliberate with no photographs.*
 | Ticker | A thin moving band of the café's promises. Pauses when you hover it. |
 | Today | Three live facts: open or closed right now, today's hours and when the kitchen stops, and how many tables there are. |
 | Menu | 22 dishes in four categories. Tabs filter by category, the search box filters by name, description or tag. |
-| The house | Why the café is called Kafal, a botanical plate of the berry, a quote and three facts. |
+| Photo band | Three photographs: the pour, Tuesday's roast, the bakes coming out. |
+| The house | Why the café is called Kafal, a photograph of the room, a quote and three facts. |
 | Why people come back | Three numbered promises. |
 | A day here | An hour-by-hour account of how the room changes. |
 | Guest book | Three short reviews. |
-| Visit | Opening hours for the week with today marked, the address, the phone, a sketched map and a link to the real one. |
+| Visit | Opening hours for the week with today marked, the address, the phone, a photograph of the counter and a link to the map. |
 | Reserve | A form that composes a WhatsApp message: name, people, date, time, note. |
 | Footer | Address, hours, links and the sample-site note. |
 | Mobile bar | Two fixed buttons on a phone: Call and Book a table. |
@@ -72,7 +73,7 @@ GitHub Pages serves this repository from `main`, folder `/`, so **the repository
       lib/open.ts         the open/closed logic
       lib/wa.ts           the WhatsApp link builder
       components/         one file per section
-      art/                the drawn illustrations
+      assets/photos/      the photographs (Unsplash, free to use)
       assets/fonts/       the two self-hosted typefaces
 ```
 
@@ -100,7 +101,9 @@ Each piece below is here for a reason. If a piece were removed, the sentence aft
 
 **Self-hosted fonts.** Two typefaces: **Fraunces** for display and **Inter** for everything else. Both are downloaded into `src/assets/fonts/` and declared with `@font-face`, so the page never asks a third-party server for a font. Fraunces is a *variable* font with an optical-size axis: the same file draws the big headline with sharp, high-contrast strokes and the small quote with sturdier ones. `font-display: swap` means text is readable immediately in a fallback and swaps when the file arrives.
 
-**SVG.** Every picture on the page is a vector drawing: paths and shapes, not pixels. The hero window is about 6 kB, stays sharp at any size, can be recoloured with CSS, and needs no image request. `viewBox` sets the coordinate system; `preserveAspectRatio` and CSS decide how it scales.
+**Photography.** Seven JPEGs in `src/assets/photos/`, imported as modules so Vite hashes them and rewrites the URLs for the base path. They are sized and compressed before they go in (the largest is 470 kB), served from the same origin, and every one has real `alt` text. `object-fit: cover` crops them to the layout box instead of stretching them, and `loading="lazy"` keeps the ones below the fold off the first paint.
+
+**SVG for the interface.** Icons and the arrow are inline SVG: paths in the markup, about 200 bytes each, no sprite sheet and no icon font.
 
 **GitHub Pages.** Static hosting straight from the repository: no server, no database, no build minutes. It serves whatever is committed to `main`.
 
@@ -166,7 +169,7 @@ Everything below is a single edit. Nothing else in the code hard-codes a busines
 | Story, quote, why cards, day timeline, reviews | `app/src/data/story.ts` |
 | Colours, type scale, spacing, corner radii | `app/src/styles.css` → `:root` |
 | Fonts | `app/src/assets/fonts/` and the `@font-face` block |
-| The illustrations | `app/src/art/` |
+| The photographs | `app/src/assets/photos/` — swap in the client's own, keeping the same file names |
 | The "Sample site" note | `app/src/components/Footer.tsx` — delete it for a real client |
 
 Two things to do beyond the data: replace the placeholder phone number in `site.ts` (`phoneHref` and `whatsapp` are separate — one is `tel:`, the other is digits only for `wa.me`), and delete the sample note in the footer.
@@ -182,7 +185,7 @@ Two things to do beyond the data: replace the placeholder phone number in `site.
 - Focus is always visible: `:focus-visible` draws a 2px clay outline offset from the element.
 - `prefers-reduced-motion` disables the reveals, the marquee, the rotating stamp and the pulsing dot.
 - No tracking, no cookies, no third-party requests. The only network requests are the page's own files.
-- The whole site is about 420 kB including two fonts; the JavaScript is 58 kB gzipped.
+- The page is about 1.6 MB of photographs plus two fonts and 56 kB of gzipped JavaScript, and every photograph is lazy-loaded below the fold.
 
 ---
 
@@ -203,6 +206,8 @@ Two things to do beyond the data: replace the placeholder phone number in `site.
 **IntersectionObserver** — a browser API that tells you when an element enters or leaves the viewport.
 
 **`nojekyll`** — an empty file that stops GitHub Pages from running Jekyll over the site.
+
+**Didone** — a serif style with extreme thick-to-thin contrast and flat, unbracketed serifs. Bodoni Moda, used for the headlines, is one.
 
 **Optical size** — a font axis that adjusts letterforms for the size they are set at, so large text is drawn finer than small text.
 
@@ -229,8 +234,8 @@ Nowhere yet: the form opens WhatsApp with the message written, and a person send
 **Why is the phone number in two formats?**
 `phoneHref` is `tel:+91…` for the Call button; `whatsapp` is digits only, because `wa.me` rejects spaces, plus signs and brackets.
 
-**Why do the pictures look drawn?**
-Stock café photos make every small-business site look the same, and a real client rarely has good ones. Drawn art is also 6 kB instead of 300 kB and stays sharp on any screen.
+**Where do the photographs come from?**
+Unsplash, whose licence allows free commercial use without attribution. They are stand-ins for a real café's own photography; the handover table says which folder to replace. They are committed to the repository rather than hot-linked, so the site makes no third-party requests and cannot break when someone else's CDN changes.
 
 **Why does the open/closed state use Indian time instead of the visitor's?**
 The café is in Dehradun. A visitor checking from Dubai should see Dehradun's hours, not their own.

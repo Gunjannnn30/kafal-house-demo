@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { MenuSection } from './components/MenuSection';
 import { MobileBar } from './components/MobileBar';
 import { Nav } from './components/Nav';
+import { PhotoBand } from './components/PhotoBand';
 import { Reserve } from './components/Reserve';
 import { Reviews } from './components/Reviews';
 import { Story } from './components/Story';
@@ -20,6 +21,7 @@ export default function App() {
         <Hero />
         <Ticker />
         <Board />
+        <PhotoBand />
         <MenuSection />
         <Story />
         <Why />

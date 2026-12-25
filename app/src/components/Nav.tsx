@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Mark } from '../art/Mark';
 import { nav } from '../data/site';
 import { useStatus } from '../lib/open';
 import { bookText, waLink } from '../lib/wa';
@@ -38,11 +37,8 @@ export function Nav() {
     <header className={`nav ${stuck ? 'is-stuck' : ''}`}>
       <div className="shell nav__inner">
         <a className="brand" href="#top" aria-label="Kafal House, back to the top">
-          <Mark className="brand__mark" />
-          <span>
-            <span className="brand__name">Kafal House</span>
-            <span className="brand__sub">Coffee &amp; Kitchen</span>
-          </span>
+          <span className="brand__name">Kafal House</span>
+          <span className="brand__sub">Coffee &amp; Kitchen</span>
         </a>
 
         <nav className="nav__links" aria-label="Sections">
@@ -79,11 +75,8 @@ export function Nav() {
       <div className="drawer" data-open={open} aria-hidden={!open}>
         <div className="drawer__top">
           <span className="brand">
-            <Mark className="brand__mark" />
-            <span>
-              <span className="brand__name">Kafal House</span>
-              <span className="brand__sub">Coffee &amp; Kitchen</span>
-            </span>
+            <span className="brand__name">Kafal House</span>
+            <span className="brand__sub">Coffee &amp; Kitchen</span>
           </span>
           <button
             className="nav__burger"

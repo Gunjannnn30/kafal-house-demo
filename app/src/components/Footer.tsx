@@ -1,4 +1,3 @@
-import { Mark } from '../art/Mark';
 import { cafe, nav } from '../data/site';
 
 export function Footer() {
@@ -8,11 +7,8 @@ export function Footer() {
         <div className="foot__grid">
           <div>
             <span className="brand">
-              <Mark className="brand__mark" />
-              <span>
-                <span className="brand__name">{cafe.name}</span>
-                <span className="brand__sub">{cafe.sub}</span>
-              </span>
+              <span className="brand__name">{cafe.name}</span>
+              <span className="brand__sub">{cafe.sub}</span>
             </span>
             <p style={{ marginTop: '1rem' }}>
               {cafe.street}
