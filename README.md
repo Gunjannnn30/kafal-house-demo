@@ -1,4 +1,4 @@
-# Kafal House — a café website, built like a restaurant page on a delivery app
+# Kafal House — a café website, built like a restaurant page on a delivery app, with video, a working cart and a checkout
 
 **Live:** https://gunjannnn30.github.io/kafal-house-demo/
 
