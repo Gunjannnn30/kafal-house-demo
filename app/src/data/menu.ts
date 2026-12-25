@@ -1,136 +1,98 @@
-/* The card. Prices are rupees, integers, and include taxes — the footnote under
-   the menu says so. Tags are short: House, Veg, Egg, Spicy, New. */
+import filterKaapi from "../assets/dishes/filter-kaapi.jpg";
+import cortado from "../assets/dishes/cortado.jpg";
+import cappuccino from "../assets/dishes/cappuccino.jpg";
+import icedLatte from "../assets/dishes/kafal-iced-latte.jpg";
+import coldBrew from "../assets/dishes/cold-brew.jpg";
+import pourOver from "../assets/dishes/pour-over.jpg";
+import masalaChai from "../assets/dishes/masala-chai.jpg";
+import hotChocolate from "../assets/dishes/hot-chocolate.jpg";
+import butterCroissant from "../assets/dishes/butter-croissant.jpg";
+import almondCroissant from "../assets/dishes/almond-croissant.jpg";
+import brownie from "../assets/dishes/bal-mithai-brownie.jpg";
+import cinnamonRoll from "../assets/dishes/cinnamon-roll.jpg";
+import bananaBread from "../assets/dishes/banana-bread.jpg";
+import cheesecake from "../assets/dishes/blueberry-cheesecake.jpg";
+import thali from "../assets/dishes/pahadi-thali.jpg";
+import alooGutke from "../assets/dishes/aloo-ke-gutke.jpg";
+import manduaRoti from "../assets/dishes/mandua-roti.jpg";
+import kafuli from "../assets/dishes/kafuli.jpg";
+import churkani from "../assets/dishes/bhatt-ki-churkani.jpg";
+import maggi from "../assets/dishes/maggi.jpg";
+import grilledCheese from "../assets/dishes/grilled-cheese-sandwich.jpg";
+import chickenSandwich from "../assets/dishes/chicken-sandwich.jpg";
+import eggToast from "../assets/dishes/egg-bhurji-toast.jpg";
+import salad from "../assets/dishes/garden-salad.jpg";
 
-export type Item = {
+export type Dish = {
+  id: string;
   name: string;
   price: number;
-  desc?: string;
-  tags?: string[];
+  desc: string;
+  veg: boolean;
+  photo: string;
+  tag?: string;
+  serves?: string;
 };
 
-export type Category = {
-  id: string;
-  label: string;
-  blurb: string;
-  items: Item[];
-};
+export type Section = { id: string; title: string; note: string; items: Dish[] };
 
-export const menu: Category[] = [
+export const sections: Section[] = [
   {
-    id: 'coffee',
-    label: 'Coffee',
-    blurb: 'One farm above Chamba. Roasted in a 1 kg drum every Tuesday, rested two days, ground to order.',
+    id: "coffee",
+    title: "Coffee & chai",
+    note: "Beans roasted in the room on Tuesdays",
     items: [
-      {
-        name: 'Filter kaapi',
-        price: 140,
-        desc: 'Chicory blend, poured tall and served in a steel tumbler.',
-      },
-      {
-        name: 'Flat white',
-        price: 180,
-        desc: 'Double shot, whole milk, no foam to hide behind.',
-      },
-      {
-        name: 'Kafal iced latte',
-        price: 220,
-        desc: 'Cold espresso, milk and a spoon of kafal jam from Tehri.',
-        tags: ['House'],
-      },
-      {
-        name: '16-hour cold brew',
-        price: 200,
-        desc: 'Steeped overnight, served over one big cube.',
-      },
-      {
-        name: 'Cortado',
-        price: 160,
-        desc: 'Equal parts espresso and steamed milk, in a small glass.',
-      },
-      {
-        name: 'Pour over, single cup',
-        price: 240,
-        desc: 'Ask what is on the bar this week — it changes with the roast.',
-        tags: ['New'],
-      },
+      { id: "filter-kaapi", name: "Filter kaapi", price: 140, veg: true, photo: filterKaapi, tag: "Bestseller", serves: "180 ml", desc: "Chicory-heavy decoction from a stainless steel filter, poured hot into boiled milk and pulled between two tumblers until it foams." },
+      { id: "cortado", name: "Cortado", price: 160, veg: true, photo: cortado, serves: "150 ml", desc: "Two shots of the house espresso cut with the same volume of steamed milk. Small, sharp, no foam." },
+      { id: "cappuccino", name: "Cappuccino", price: 170, veg: true, photo: cappuccino, serves: "180 ml", desc: "Espresso under a dome of milk foam, dusted with cocoa. The one we make most often." },
+      { id: "kafal-iced-latte", name: "Kafal iced latte", price: 220, veg: true, photo: icedLatte, tag: "Must try", serves: "300 ml", desc: "Cold milk, a double shot, and a spoon of kafal berry syrup we cook down in June. Sweet, a little tart." },
+      { id: "cold-brew", name: "Cold brew", price: 200, veg: true, photo: coldBrew, serves: "300 ml", desc: "Steeped eighteen hours, served over one big cube. Low acid, tastes of cocoa and dried fruit." },
+      { id: "pour-over", name: "Pour over, single estate", price: 240, veg: true, photo: pourOver, serves: "250 ml", desc: "Ask what is on the bar this week. Usually a washed Chikmagalur lot, brewed to order in a V60." },
+      { id: "masala-chai", name: "Masala chai", price: 90, veg: true, photo: masalaChai, serves: "150 ml", desc: "Assam leaf boiled with ginger, green cardamom and a little black pepper. Two spoons of sugar unless you say otherwise." },
+      { id: "hot-chocolate", name: "Hot chocolate", price: 190, veg: true, photo: hotChocolate, serves: "200 ml", desc: "Dark 55% chocolate melted into milk, no cocoa powder shortcuts. Thick enough to coat the cup." },
     ],
   },
   {
-    id: 'chai',
-    label: 'Chai & cold',
-    blurb: 'For the people who came for the table, not the caffeine.',
+    id: "bakery",
+    title: "Bakery & desserts",
+    note: "Baked at 6am, gone by evening",
     items: [
-      { name: 'Masala chai', price: 90, desc: 'Boiled the long way, with ginger pounded in the mortar.' },
-      { name: 'Kafal cooler', price: 190, desc: 'Kafal jam, lime, soda, a lot of ice.', tags: ['House'] },
-      { name: 'Nimbu soda', price: 110, desc: 'Sweet, salted or mixed. Say which.' },
-      { name: 'Hot chocolate', price: 180, desc: 'Dark, thick, 70% from a small shop in Mussoorie.' },
-      { name: 'Butter tea', price: 120, desc: 'The mountain version. Salty, and it grows on you.' },
+      { id: "butter-croissant", name: "Butter croissant", price: 130, veg: true, photo: butterCroissant, tag: "Bestseller", desc: "Laminated over three days with cultured butter. Shatters when you press it." },
+      { id: "almond-croissant", name: "Almond croissant", price: 170, veg: true, photo: almondCroissant, desc: "Yesterday's croissant soaked in syrup, filled with frangipane, almonds on top." },
+      { id: "bal-mithai-brownie", name: "Bal mithai brownie", price: 140, veg: true, photo: brownie, tag: "Must try", desc: "A dense dark brownie with pieces of Kumaoni bal mithai folded through and a white sugar coating on the top edge." },
+      { id: "cinnamon-roll", name: "Cinnamon roll", price: 150, veg: true, photo: cinnamonRoll, desc: "Soft enriched dough, cinnamon sugar spiral, cream cheese glaze poured on while it is still warm." },
+      { id: "banana-bread", name: "Banana bread", price: 120, veg: true, photo: bananaBread, desc: "One thick slice, toasted, with salted butter on the side. Made with the bananas that went too far." },
+      { id: "blueberry-cheesecake", name: "Blueberry cheesecake", price: 260, veg: true, photo: cheesecake, desc: "Baked New York style on a digestive base, with a blueberry compote spooned over the top." },
     ],
   },
   {
-    id: 'kitchen',
-    label: 'Kitchen',
-    blurb: 'Sunita runs the kitchen. These are her family recipes, not a consultant’s.',
+    id: "plates",
+    title: "Pahadi plates",
+    note: "From a home kitchen, cooked to order",
     items: [
-      {
-        name: 'Aloo ke gutke with poori',
-        price: 160,
-        desc: 'Garhwali street classic, jhangore ki chutney on the side.',
-        tags: ['Veg', 'Spicy'],
-      },
-      {
-        name: 'Mandua roti thali',
-        price: 220,
-        desc: 'Finger-millet roti, bhatt ki churkani, ghee, salad.',
-        tags: ['Veg'],
-      },
-      {
-        name: 'Pahadi maggi',
-        price: 120,
-        desc: 'Local herbs, tomato, and a fried egg for ₹30 more.',
-        tags: ['Egg'],
-      },
-      {
-        name: 'Steamed momos, eight',
-        price: 150,
-        desc: 'Veg or chicken, with a fiery tomato chutney.',
-        tags: ['Spicy'],
-      },
-      {
-        name: 'Bhatt ki churkani bowl',
-        price: 190,
-        desc: 'Black soybean curry, rice, and a spoon of ghee on top.',
-        tags: ['Veg'],
-      },
-      {
-        name: 'Egg bhurji on toast',
-        price: 150,
-        desc: 'Breakfast until noon, and again after four.',
-        tags: ['Egg'],
-      },
+      { id: "pahadi-thali", name: "Pahadi thali", price: 320, veg: true, photo: thali, tag: "Bestseller", desc: "Kafuli, bhatt ki churkani, aloo ke gutke, mandua roti, rice and a spoon of ghee. The whole hill on one plate." },
+      { id: "aloo-ke-gutke", name: "Aloo ke gutke", price: 180, veg: true, photo: alooGutke, desc: "Boiled potatoes tossed in mustard oil with jakhiya seeds and red chilli. Hot, oily, exactly right." },
+      { id: "mandua-roti", name: "Mandua roti with ghee", price: 90, veg: true, photo: manduaRoti, desc: "Two finger millet rotis, cooked on the tawa and finished with white butter." },
+      { id: "kafuli", name: "Kafuli with rice", price: 280, veg: true, photo: kafuli, desc: "Spinach and fenugreek ground smooth and simmered with rice flour until thick. Eaten with steamed rice." },
+      { id: "bhatt-ki-churkani", name: "Bhatt ki churkani", price: 260, veg: true, photo: churkani, desc: "Black soybeans slow-cooked with tomato, ginger and asafoetida. Dark, heavy, best with rice." },
+      { id: "maggi", name: "Maggi with mountain cheese", price: 160, veg: true, photo: maggi, desc: "Two packets, extra masala, a fried egg optional, and grated local cheese on top. Served in the pan." },
     ],
   },
   {
-    id: 'bakes',
-    label: 'Bakes',
-    blurb: 'Baked at seven, gone by noon most days. When it is over, it is over.',
+    id: "sandwiches",
+    title: "Sandwiches & bowls",
+    note: "For the table by the window",
     items: [
-      { name: 'Butter croissant', price: 130, desc: 'Laminated over two days, baked at 7 am.' },
-      { name: 'Banana walnut loaf', price: 110, desc: 'A thick slice, warmed if you ask.' },
-      { name: 'Sea-salt chocolate cookie', price: 80, desc: 'Soft middle, crisp edge.' },
-      {
-        name: 'Bal mithai brownie',
-        price: 140,
-        desc: 'Kumaoni mithai folded through, served warm.',
-        tags: ['House'],
-      },
-      { name: 'Cinnamon knot', price: 120, desc: 'Cardamom in the sugar, not cinnamon alone.' },
+      { id: "grilled-cheese-sandwich", name: "Grilled cheese sandwich", price: 220, veg: true, photo: grilledCheese, desc: "Sourdough, three cheeses, a smear of mustard and pickled onion. Pressed until the cheese runs." },
+      { id: "chicken-sandwich", name: "Chicken sandwich", price: 260, veg: false, photo: chickenSandwich, desc: "Shredded chicken in a yoghurt and mint dressing, lettuce, on toasted multigrain." },
+      { id: "egg-bhurji-toast", name: "Egg bhurji toast", price: 180, veg: false, photo: eggToast, desc: "Scrambled eggs with onion, tomato and green chilli, piled on buttered sourdough." },
+      { id: "garden-salad", name: "Garden salad", price: 210, veg: true, photo: salad, desc: "Whatever came in from the Mandal farm that morning, with a lemon and mustard dressing." },
     ],
   },
 ];
 
-export const menuNotes = [
-  'Prices include taxes.',
-  'Oat milk ₹30 extra.',
-  'Filter water is free, always.',
-];
+export const allDishes: Dish[] = sections.flatMap((s) => s.items);
+
+export function dishById(id: string): Dish | undefined {
+  return allDishes.find((d) => d.id === id);
+}

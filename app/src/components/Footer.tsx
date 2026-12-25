@@ -1,76 +1,52 @@
-import { cafe } from '../data/site';
+import { shop } from "../data/shop";
 
-const COLUMNS = [
-  { title: 'About Kafal House', links: ['Our story', 'The roast', 'The kitchen', 'Work with us', 'Contact us'] },
-  { title: 'For guests', links: ['Order online', 'Book a table', 'Gift cards', 'Private hire', 'FAQs'] },
-  { title: 'For the neighbourhood', links: ['Partner with us', 'Local suppliers', 'Events at the café'] },
-  { title: 'Learn more', links: ['Privacy', 'Terms', 'Accessibility', 'Sitemap'] },
-];
-
-export function Footer() {
+export default function Footer() {
   return (
-    <footer className="foot">
-      <div className="shell">
-        <div className="foot__top">
-          <span className="brand" style={{ fontSize: '1.5rem' }}>
-            Kafal<em>House</em>
-          </span>
-          <div className="foot__selects">
-            <span className="select">
-              <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
-                <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-                <path d="M1.5 8h13M8 1.5c2 2 2 11 0 13M8 1.5c-2 2-2 11 0 13" fill="none" stroke="currentColor" strokeWidth="1.2" />
-              </svg>
-              India
-            </span>
-            <span className="select">English</span>
+    <footer className="foot" id="visit">
+      <div className="foot__in">
+        <div className="foot__brand">
+          <p className="foot__word">Kafal<span>House</span></p>
+          <p className="foot__line">
+            {shop.address}
+            <br />
+            <a href={`tel:${shop.phoneHref}`}>{shop.phone}</a>
+          </p>
+          <p className="foot__hours">Open every day, {shop.openHour}am to 11pm</p>
+          <div className="foot__cta">
+            <a className="btn btn--red btn--sm" href="#book">Book a table</a>
+            <a className="btn btn--ghost btn--sm" href={shop.mapsUrl} target="_blank" rel="noreferrer">Get directions</a>
           </div>
         </div>
 
         <div className="foot__cols">
-          {COLUMNS.map((column) => (
-            <div key={column.title}>
-              <h4>{column.title}</h4>
-              <ul>
-                {column.links.map((link) => (
-                  <li key={link}>
-                    <a href="#top">{link}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ marginTop: '1.75rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
           <div>
-            <h4 style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              Social links
-            </h4>
-            <div className="social">
-              {['IG', 'X', 'FB', 'YT'].map((label) => (
-                <a key={label} href="#top" aria-label={label}>
-                  <span style={{ fontSize: '0.625rem', fontWeight: 600 }}>{label}</span>
-                </a>
-              ))}
-            </div>
+            <h4>Kafal House</h4>
+            <a href="#top">Our story</a>
+            <a href="#menu">The menu</a>
+            <a href="#menu">Coffee &amp; chai</a>
+            <a href="#menu">Bakery</a>
           </div>
           <div>
-            <h4 style={{ fontSize: '0.6875rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              Find us
-            </h4>
-            <p className="muted" style={{ fontSize: 'var(--t-sm)' }}>
-              {cafe.street}, {cafe.area}
-              <br />
-              <a href={cafe.phoneHref} style={{ color: 'var(--ink-2)' }}>{cafe.phone}</a>
-            </p>
+            <h4>Visit</h4>
+            <a href="#visit">Rajpur Road</a>
+            <a href="#book">Book a table</a>
+            <a href={shop.mapsUrl} target="_blank" rel="noreferrer">Directions</a>
+            <a href={`tel:${shop.phoneHref}`}>Call us</a>
+          </div>
+          <div>
+            <h4>More</h4>
+            <a href="#menu">Order online</a>
+            <a href="#visit">Events at the café</a>
+            <a href="#visit">Work with us</a>
+            <a href="#visit">FAQs</a>
           </div>
         </div>
+      </div>
 
-        <p className="legal">
-          By continuing past this page, you agree to our Terms of Service and Privacy Policy. Kafal House is a
-          fictional café built as a sample website: the address, phone number, prices and ratings on this page
-          are placeholders. The design and code are real. © 2026 Kafal House.
+      <div className="foot__legal">
+        <p>
+          Kafal House is a fictional café built as a sample website: the address, phone number, prices, ratings and
+          menu are placeholders. The design and code are real. © 2026 Kafal House.
         </p>
       </div>
     </footer>

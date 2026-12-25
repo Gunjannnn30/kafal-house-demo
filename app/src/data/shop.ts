@@ -1,0 +1,18 @@
+export const shop = {
+  name: "Kafal House",
+  kind: "Cafe, Bakery, Pahadi Kitchen",
+  cuisines: ["Cafe", "Bakery", "Coffee", "Pahadi", "Continental", "Desserts"],
+  area: "Rajpur Road, Dehradun",
+  address: "12 Rajpur Road, near the Clock Tower, Dehradun, Uttarakhand 248001",
+  phone: "+91 90000 00000",
+  phoneHref: "+919000000000",
+  priceForTwo: 250,
+  rating: 4.7,
+  ratingCount: 1284,
+  deliveryRating: 4.6,
+  deliveryCount: 2006,
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Rajpur+Road+Dehradun",
+  openHour: 8,
+  closeHour: 23,
+  gstRate: 0.05,
+};
