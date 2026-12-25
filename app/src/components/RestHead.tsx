@@ -1,6 +1,6 @@
 import { shop } from "../data/shop";
 import { openState } from "../lib/hours";
-import hero from "../assets/photos/hero.jpg";
+import room from "../assets/photos/room.jpg";
 import counter from "../assets/photos/counter.jpg";
 import bake from "../assets/photos/bake.jpg";
 
@@ -60,7 +60,7 @@ export default function RestHead({ onCart }: Props) {
 
       <div className="gallery">
         <figure className="gallery__big">
-          <img src={hero} alt="The long table by the window inside Kafal House, Dehradun" />
+          <img src={room} alt="The room at Kafal House: long tables, chairs and the window on Rajpur Road" />
           <figcaption>The room, Rajpur Road</figcaption>
         </figure>
         <div className="gallery__side">
