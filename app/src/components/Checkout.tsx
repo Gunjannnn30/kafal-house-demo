@@ -23,7 +23,7 @@ export default function Checkout({ cart, onClose, onDone }: Props) {
 
   const grand = total + (mode === "delivery" ? DELIVERY_FEE : 0);
 
-  const validate = () => {
+  const validate = (stage: 1 | 2) => {
     const e: Record<string, string> = {};
     if (form.name.trim().length < 2) e.name = "Tell us who the order is for.";
     if (!/^[0-9]{10}$/.test(form.phone.replace(/\D/g, ""))) e.phone = "A 10-digit phone number, please.";
@@ -32,8 +32,8 @@ export default function Checkout({ cart, onClose, onDone }: Props) {
       if (form.area.trim().length < 2) e.area = "Which area of Dehradun?";
       if (!/^[0-9]{6}$/.test(form.pincode)) e.pincode = "Pincode is six digits.";
     }
-    if (pay === "upi" && !/^[\w.-]{2,}@[\w.-]{2,}$/.test(form.upi)) e.upi = "A UPI ID looks like name@bank.";
-    if (pay === "card") {
+    if (stage === 2 && pay === "upi" && !/^[\w.-]{2,}@[\w.-]{2,}$/.test(form.upi)) e.upi = "A UPI ID looks like name@bank.";
+    if (stage === 2 && pay === "card") {
       const digits = form.card.replace(/\s/g, "");
       if (digits.length < 12) e.card = "A card number is 12 to 19 digits.";
       if (!/^[0-9]{2}\s*\/\s*[0-9]{2}$/.test(form.expiry)) e.expiry = "Expiry as MM/YY.";
@@ -142,7 +142,7 @@ export default function Checkout({ cart, onClose, onDone }: Props) {
               <div className="bill__row bill__row--total"><span>To pay</span><span>₹{grand}</span></div>
             </div>
 
-            <button className="btn btn--solid btn--block" type="button" onClick={() => { if (validate()) setStep(2); }}>
+            <button className="btn btn--solid btn--block" type="button" onClick={() => { if (validate(1)) setStep(2); }}>
               Continue to payment
             </button>
           </>
@@ -227,7 +227,7 @@ export default function Checkout({ cart, onClose, onDone }: Props) {
               <div className="bill__row bill__row--total"><span>To pay</span><span>₹{grand}</span></div>
             </div>
 
-            <button className="btn btn--solid btn--block" type="button" onClick={() => { if (validate()) place(); }}>
+            <button className="btn btn--solid btn--block" type="button" onClick={() => { if (validate(2)) place(); }}>
               Place the demo order
             </button>
             <button className="btn btn--ghost btn--block" type="button" onClick={() => setStep(1)}>Back</button>
