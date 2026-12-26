@@ -34,6 +34,11 @@ export default function Header({ cartCount, onCart, query, onQuery }: Props) {
             placeholder="Search the menu"
             aria-label="Search the menu"
           />
+          {query !== "" && (
+            <button className="search__clear" type="button" onClick={() => onQuery("")} aria-label="Clear the search">
+              ✕
+            </button>
+          )}
         </div>
 
         <nav className="topbar__links" aria-label="Sections">

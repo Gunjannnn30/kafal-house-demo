@@ -102,6 +102,11 @@ export default function MenuPanel({ cart, add, remove, query, onQuery, onCheckou
               placeholder="Search within menu"
               aria-label="Search within the menu"
             />
+            {query !== "" && (
+              <button className="search__clear" type="button" onClick={() => onQuery("")} aria-label="Clear the search">
+                ✕
+              </button>
+            )}
           </label>
         </div>
 
@@ -111,14 +116,37 @@ export default function MenuPanel({ cart, add, remove, query, onQuery, onCheckou
           <button className="notice__change" type="button" onClick={onCheckout}>CHANGE</button>
         </div>
 
-        {query.trim() !== "" && (
+        {query.trim() !== "" && count > 0 && (
           <p className="menu__count">
             {count} {count === 1 ? "dish" : "dishes"} match “{query.trim()}”
           </p>
         )}
 
         {shown.length === 0 && (
-          <p className="menu__empty">Nothing on the menu matches that. Try “coffee”, “croissant” or “thali”.</p>
+          <div className="empty">
+            <span className="empty__cup" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
+                <path d="M4 8h11v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+                <path d="M15 9h2.5a2.5 2.5 0 0 1 0 5H15" />
+                <path d="M7 3.5c.6.8.6 1.4 0 2.2M11 3.5c.6.8.6 1.4 0 2.2" />
+              </svg>
+            </span>
+            <h3>Sorry, we don’t have “{query.trim()}” on the menu.</h3>
+            <p>
+              Kafal House only serves what is on this page. We have coffee and chai, a bakery counter, pahadi plates
+              from the home kitchen, and sandwiches. Try one of these instead:
+            </p>
+            <div className="empty__chips">
+              {["Filter kaapi", "Butter croissant", "Pahadi thali", "Cold brew"].map((s) => (
+                <button key={s} type="button" onClick={() => onQuery(s)}>{s}</button>
+              ))}
+            </div>
+            <div className="empty__actions">
+              <button className="btn btn--ghost btn--sm" type="button" onClick={() => onQuery("")}>
+                Clear the search and see the whole menu
+              </button>
+            </div>
+          </div>
         )}
 
         {shown.map((s) => (
